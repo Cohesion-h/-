@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", Georgia, serif;
+  --font-mono: "Fira Code", monospace;
+  
+  --color-brand-cyan: #8abfea;
+  --color-brand-bg: #121316;
+  --color-brand-surface: #151619;
+  --color-brand-glow: rgba(138, 191, 234, 0.35);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: #e3e2e6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom visual components for Sovereign command deck */
+.glass-panel {
+  background: rgba(21, 22, 25, 0.7);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(208, 215, 222, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glow-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-hover:hover {
+  border-color: var(--color-brand-cyan);
+  box-shadow: 0 0 16px var(--color-brand-glow);
+}
+
+.brushed-border {
+  position: relative;
+}
+
+.brushed-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, rgba(208, 215, 222, 0.2), rgba(138, 191, 234, 0.05), rgba(208, 215, 222, 0.02)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #121316;
+}
+::-webkit-scrollbar-thumb {
+  background: #343538;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8abfea;
+}
